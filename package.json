@@ -6,9 +6,7 @@
   "scripts": {
     "start": "node api/index.js",
     "dev": "nodemon api/index.js",
-    "test": "node test-fetch.js",
-    "build": "npm install && cd eaip-frontend && npm install && npm run build",
-    "deploy": "vercel --prod"
+    "build": "npm install && cd eaip-frontend && npm install && npm run build"
   },
   "engines": {
     "node": ">=18"

@@ -125,6 +125,25 @@ function Map({ airports, selectedAirport, onAirportSelect, darkMode }) {
     }
   }, [selectedAirport]);
 
+  // Fit bounds to visible airports when search changes
+  useEffect(() => {
+    if (!map.current || airports.length === 0 || selectedAirport) return;
+
+    const validAirports = airports.filter(a => isFinite(Number(a.latitude)) && isFinite(Number(a.longitude)));
+    if (validAirports.length === 0) return;
+
+    if (validAirports.length === 1) {
+      // Just one airport, zoom and center
+      const lat = Number(validAirports[0].latitude);
+      const lon = Number(validAirports[0].longitude);
+      map.current.setView([lat, lon], 12);
+    } else {
+      // Multiple airports, fit bounds
+      const bounds = L.latLngBounds(validAirports.map(a => [Number(a.latitude), Number(a.longitude)]));
+      map.current.fitBounds(bounds, { padding: [50, 50], maxZoom: 8 });
+    }
+  }, [airports, selectedAirport]);
+
   // Add/remove FIR boundary based on IVAO status
 
 

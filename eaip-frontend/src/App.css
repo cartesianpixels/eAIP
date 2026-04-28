@@ -136,9 +136,9 @@ h6 {
 
 /* ===== HEADER ===== */
 .app-header {
-  background: rgba(15, 20, 25, 0.8);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(15, 20, 25, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   color: white;
   padding: 0.75rem 2rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -254,9 +254,9 @@ h6 {
 
 .search-input:focus {
   outline: none;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.12);
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+  box-shadow: 0 0 15px rgba(96, 165, 250, 0.3);
 }
 
 .search-results {
@@ -291,9 +291,9 @@ h6 {
 
 .theme-toggle:hover,
 .refresh-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
-  transform: scale(1.05);
-  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.2);
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.1);
+  box-shadow: 0 0 12px rgba(96, 165, 250, 0.4);
 }
 
 .refresh-btn:disabled {

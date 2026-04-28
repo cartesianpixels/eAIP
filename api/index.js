@@ -3,6 +3,7 @@
 // Adapted for Vercel Serverless Functions
 
 const express = require('express');
+const path = require('path');
 const axios = require('axios');
 const NodeCache = require('node-cache');
 const dotenv = require('dotenv');
@@ -20,10 +21,13 @@ const cache = new NodeCache({ stdTTL: 3600 }); // Cache for 1 hour
 
 // Enable CORS for frontend dev servers
 app.use(cors({
-    origin: ['http://localhost:3001', 'http://localhost:3000', 'http://localhost:3002', 'https://eaip.vercel.app', /\.vercel\.app$/],
+    origin: ['http://localhost:3001', 'http://localhost:3000', 'http://localhost:3002', 'https://aip.ma.ivao.aero'],
     credentials: true,
     optionsSuccessStatus: 200
 }));
+
+// Serve static files from React app (Plesk deployment)
+app.use(express.static(path.join(__dirname, '../eaip-frontend/build')));
 
 // Configuration
 const AIRPORT_DB_TOKEN = process.env.AIRPORT_DB_TOKEN || 'YOUR_DEFAULT_TOKEN';
@@ -460,8 +464,13 @@ app.post('/api/cache/clear', (req, res) => {
     res.json({ success: true, message: 'Cache cleared' });
 });
 
-app.use((req, res) => {
-    res.status(404).json({ success: false, error: 'Endpoint not found' });
+// Catch-all to serve React app for non-API routes
+app.get('*', (req, res) => {
+    if (!req.path.startsWith('/api')) {
+        res.sendFile(path.join(__dirname, '../eaip-frontend/build', 'index.html'));
+    } else {
+        res.status(404).json({ success: false, error: 'Endpoint not found' });
+    }
 });
 
 app.use((err, req, res, next) => {
